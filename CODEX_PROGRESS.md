@@ -184,3 +184,14 @@ See AGENTS.md. Preserve verified work, use small changes, and document checkpoin
 - Recovery branch created before release: recovery/idea-hub-ci-before-fix-20261208, based on a8542520d73c531545cf973192abc873f47d44e0.
 - Guardian note: run 48098626756 was manually dispatched as a read-only hourly check after a 144.8-minute gap and was still in progress at the last inspection. Scheduled Guardian checks have been irregular; this repair does not change monitoring schedules or claim a permanent scheduler fix.
 - Next: verify the main-branch CI result and confirm the Pages deployment remains successful.
+
+
+## 2026-12-08 — Idea Hub CI repair published and verified
+- Existing QCS Idea Hub visual redesign remains the published R1 design; no redesign files were changed in this CI-only repair.
+- The approved repair is on main at commit 6daf61f954c4ab9b91085a8d8a9936b2c8ff0dea (Fix Idea Hub static asset CI validation).
+- Local verification on Node v26.13.0: node --test tests/*.test.mjs — 51 passed, 0 failed.
+- GitHub Actions workflow "Idea Hub checks", run 48104324957, completed with conclusion success.
+- Read-only live checks: https://quotecraftstudio.github.io/idea-hub/ HTTP 200; versioned stylesheet https://quotecraftstudio.github.io/idea-hub/idea-hub-v2.css?v=20261207-r1 HTTP 200; mobile page https://quotecraftstudio.github.io/idea-hub/mobile/ HTTP 200.
+- Commit scope: tests/static.test.mjs, CODEX_PROGRESS.md and CODEX_RECOVERY.md only. The UI, Cloudflare Worker, authentication, moderation, privacy, consent, and production data were not changed.
+- Live page and assets are verified, but real member sign-in/posting and scheduled Guardian cadence were not exercised by this check.
+- Next: preserve the published R1 design; do not repeat the makeover. Investigate Guardian schedule irregularity only as a separate task with read-only checks first.
