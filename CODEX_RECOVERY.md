@@ -72,3 +72,17 @@
 - Recovery branch created before release: recovery/idea-hub-ci-before-fix-20261208, based on a8542520d73c531545cf973192abc873f47d44e0.
 - Guardian note: run 48098626756 was manually dispatched as a read-only hourly check after a 144.8-minute gap and was still in progress at the last inspection. Scheduled Guardian checks have been irregular; this repair does not change monitoring schedules or claim a permanent scheduler fix.
 - Next: verify the main-branch CI result and confirm the Pages deployment remains successful.
+
+
+## 2026-12-08 — Idea Hub CI repair release verification
+- Project: QuoteCraft Studio Idea Hub.
+- Repository: https://github.com/QuoteCraftStudio/QuoteCraftStudio.github.io
+- Branch: main.
+- Last verified commit: 6daf61f954c4ab9b91085a8d8a9936b2c8ff0dea — Fix Idea Hub static asset CI validation.
+- Changed scope: tests/static.test.mjs, CODEX_PROGRESS.md, CODEX_RECOVERY.md. No visual, frontend application, Cloudflare Worker, database, authentication, moderation, privacy, consent or deployment configuration changes.
+- Local test: Node v26.13.0; node --test tests/*.test.mjs — 51 passed, 0 failed.
+- Remote CI: Idea Hub checks run 48104324957 — completed, success.
+- Live GET checks: desktop forum, versioned CSS stylesheet and mobile page each returned HTTP 200.
+- The R1 visual redesign is already published at commit a8542520d73c531545cf973192abc873f47d44e0. Preserve it; do not rebuild or restyle without a new request.
+- Known limitation: real signed-in member posting and scheduled Guardian cadence were not tested in this CI verification. No production test posts or account changes were made.
+- Next action: no further code change required for this repair. If Guardian monitoring is investigated, start with read-only schedule/run history and do not change automation or backend settings without authorization.
