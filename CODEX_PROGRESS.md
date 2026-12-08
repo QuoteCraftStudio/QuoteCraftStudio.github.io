@@ -174,3 +174,13 @@ See AGENTS.md. Preserve verified work, use small changes, and document checkpoin
 - The main `.ca` site was rechecked and still does not contain the publisher script. The N95 Visual Editor computer connection was unavailable during this task; no WHC or main-domain files were changed.
 - `idea-hub/index.html` retains its restrictive static CSP; it was not weakened or modified. The AdSense script is currently installed on the GitHub Pages root landing page for verification. Additional CSP-aware work is needed before placing the script on the forum application page for ad delivery.
 - No application logic, backend, authentication, privacy, security, or deployment settings were changed. Automated test suite not run; live HTML verification passed.
+
+
+## 2026-12-08 — Idea Hub CI repair (owner-approved release)
+- Failed baseline: commit a8542520d73c531545cf973192abc873f47d44e0; GitHub Actions run 47905508895 had 49 passing tests and one failing static-asset test.
+- Root cause: tests/static.test.mjs included cache-busting query parameters in local filesystem paths, so the valid stylesheet reference ./idea-hub-v2.css?v=20261207-r1 was reported missing.
+- Fix: normalize local asset paths by removing URL query/fragment before resolving; retain directory-index resolution and add regression coverage for valid versioned assets, directory URLs and genuinely missing files.
+- Verified local full suite: node --test tests/*.test.mjs — 51 passed, 0 failed. No application, design, backend, moderation, authentication or deployment configuration changed.
+- Recovery branch created before release: recovery/idea-hub-ci-before-fix-20261208, based on a8542520d73c531545cf973192abc873f47d44e0.
+- Guardian note: run 48098626756 was manually dispatched as a read-only hourly check after a 144.8-minute gap and was still in progress at the last inspection. Scheduled Guardian checks have been irregular; this repair does not change monitoring schedules or claim a permanent scheduler fix.
+- Next: verify the main-branch CI result and confirm the Pages deployment remains successful.

@@ -1,7 +1,20 @@
 import {execFileSync} from 'node:child_process';
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync,existsSync,readdirSync} from 'node:fs';import {resolve,dirname} from 'node:path';
 const root=resolve('.'),read=p=>readFileSync(p,'utf8');
-test('all local HTML links and assets resolve; canonical URLs use the GitHub hostname',()=>{for(const name of readdirSync('idea-hub').filter(x=>x.endsWith('.html'))){const path='idea-hub/'+name,html=read(path);assert.match(html,/<html lang="en">/);assert.match(html,/<meta name="viewport"/);assert.match(html,/https:\/\/quotecraftstudio.github.io\/idea-hub\//);for(const m of html.matchAll(/(?:href|src)="([^"]+)"/g)){const url=m[1];if(/^(https?:|#|mailto:)/.test(url))continue;let target=resolve(dirname(path),url.split('#')[0]);if(url.endsWith('/'))target=resolve(target,'index.html');assert.ok(existsSync(target),path+' -> '+url);}}});
+function localAssetPath(page,url){
+ const pathname=url.split(/[?#]/,1)[0];
+ if(!pathname)return resolve(page);
+ const target=resolve(dirname(page),pathname);
+ return pathname.endsWith('/')?resolve(target,'index.html'):target;
+}
+test('local asset validation resolves cache-busting queries and fragments without ignoring missing files',()=>{
+ assert.equal(localAssetPath('idea-hub/index.html','./idea-hub-v2.css?v=20261207-r1#style'),resolve('idea-hub/idea-hub-v2.css'));
+ assert.ok(existsSync(localAssetPath('idea-hub/index.html','./idea-hub-v2.css?v=1')));
+ assert.ok(!existsSync(localAssetPath('idea-hub/index.html','./missing-ci-regression.css?v=1')));
+ assert.equal(localAssetPath('idea-hub/index.html','./mobile/?v=1#top'),resolve('idea-hub/mobile/index.html'));
+});
+
+test('all local HTML links and assets resolve; canonical URLs use the GitHub hostname',()=>{for(const name of readdirSync('idea-hub').filter(x=>x.endsWith('.html'))){const path='idea-hub/'+name,html=read(path);assert.match(html,/<html lang="en">/);assert.match(html,/<meta name="viewport"/);assert.match(html,/https:\/\/quotecraftstudio.github.io\/idea-hub\//);for(const m of html.matchAll(/(?:href|src)="([^"]+)"/g)){const url=m[1];if(/^(https?:|#|mailto:)/.test(url))continue;const target=localAssetPath(path,url);assert.ok(existsSync(target),path+' -> '+url);}}});
 test('frontend uses plain text rendering and has no keys or token persistence',()=>{const js=read('idea-hub/app.js');assert.ok(!/innerHTML|outerHTML|insertAdjacentHTML|localStorage|sessionStorage|eval\(/.test(js));for(const name of readdirSync('idea-hub'))if(/\.(html|js|css)$/.test(name))assert.ok(!/AIza[0-9A-Za-z_-]{30,}|-----BEGIN (RSA |EC )?PRIVATE KEY-----|service_role/.test(read('idea-hub/'+name)));});
 test('sitemap lists every public page and robots points to it',()=>{const xml=read('sitemap.xml');for(const name of ['terms','privacy','guidelines','safety'])assert.ok(xml.includes(`/idea-hub/${name}.html`));assert.match(read('robots.txt'),/Sitemap: https:\/\/quotecraftstudio.github.io\/sitemap.xml/);assert.ok(!xml.includes('whc'));});
 test('policies and consent version match the application',()=>{assert.match(read('backend/worker.mjs'),/TERMS = '2026-10-17'/);assert.match(read('idea-hub/app.js'),/TERMS='2026-10-17'/);for(const name of ['terms','privacy','guidelines'])assert.match(read('idea-hub/'+name+'.html'),/October 17, 2026/);});
