@@ -86,3 +86,16 @@
 - The R1 visual redesign is already published at commit a8542520d73c531545cf973192abc873f47d44e0. Preserve it; do not rebuild or restyle without a new request.
 - Known limitation: real signed-in member posting and scheduled Guardian cadence were not tested in this CI verification. No production test posts or account changes were made.
 - Next action: no further code change required for this repair. If Guardian monitoring is investigated, start with read-only schedule/run history and do not change automation or backend settings without authorization.
+
+
+## 2026-12-08 — Live Idea Hub release and backend verification checkpoint
+- Project: QuoteCraft Studio Idea Hub (published R1 frontend; CI repair v1 scope unchanged).
+- Repository: https://github.com/QuoteCraftStudio/QuoteCraftStudio.github.io
+- Branch: main. Latest verified Pages deployment: deployment 8384864017, commit 01fb78702b37fe84de310400e724f6bdf79425ab, status success (2026-12-08 16:44:08Z).
+- Relevant source repair remains commit 6daf61f954c4ab9b91085a8d8a9936b2c8ff0dea. Local test previously verified on Node v26.13.0: node --test tests/*.test.mjs — 51 passed, 0 failed. GitHub Actions Idea Hub checks run 48104324957 — success.
+- Live verification: home, desktop forum, R1 CSS, app.js, mobile page, Privacy, Terms, Guidelines and Safety all HTTP 200; main QuoteCraft Studio home and Apps pages HTTP 200; GitHub, Cloudflare and Google privacy links HTTP 200; GitHub support/issues link HTTP 200. Worker /api/health HTTP 200 (status ok, termsVersion 2026-10-17); public discussions GET HTTP 200 (three entries).
+- Changed application files in the approved CI repair: tests/static.test.mjs only. This audit changed no application or backend code. Existing R1 visual design and all user data remain untouched.
+- Known blocker: frontend app.js sends X-Idea-Hub-Agreement when a signed-in session has consentProof. Tracked backend/worker.mjs reads and advertises this header, but live OPTIONS /api/session returns Access-Control-Allow-Headers: Content-Type, Authorization only. Browser requests with the custom header can therefore fail CORS. The deployed Worker does not match the relevant tracked CORS behavior.
+- Not tested: real member sign-in, email verification, password reset, profile changes, posting, replies, reporting, moderation queue actions or sign-out. No test accounts, public posts, emails, or database writes were made.
+- Do not deploy the Worker, modify D1, alter Firebase, rotate/change secrets, enable billing, or change hosting without explicit owner approval. Backend instructions are in backend/README.md; config is backend/wrangler.toml.
+- Exact next action: obtain explicit approval to redeploy only the existing idea-hub-github Worker from the tracked backend source while preserving the existing D1 binding, encrypted secrets and keep_vars=true. After approval, verify CORS now advertises X-Idea-Hub-Agreement, then repeat safe health/feed checks. Only then arrange safe real-member-flow tests.
