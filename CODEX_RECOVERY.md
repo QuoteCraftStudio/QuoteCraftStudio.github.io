@@ -99,3 +99,15 @@
 - Not tested: real member sign-in, email verification, password reset, profile changes, posting, replies, reporting, moderation queue actions or sign-out. No test accounts, public posts, emails, or database writes were made.
 - Do not deploy the Worker, modify D1, alter Firebase, rotate/change secrets, enable billing, or change hosting without explicit owner approval. Backend instructions are in backend/README.md; config is backend/wrangler.toml.
 - Exact next action: obtain explicit approval to redeploy only the existing idea-hub-github Worker from the tracked backend source while preserving the existing D1 binding, encrypted secrets and keep_vars=true. After approval, verify CORS now advertises X-Idea-Hub-Agreement, then repeat safe health/feed checks. Only then arrange safe real-member-flow tests.
+
+
+## 2026-12-08 — Owner-approved Idea Hub Worker deployment checkpoint (deployment not yet run)
+- Project: QuoteCraft Studio Idea Hub backend.
+- Repository: https://github.com/QuoteCraftStudio/QuoteCraftStudio.github.io
+- Recovery branch: `recovery/idea-hub-worker-before-cors-deploy-20261208`, created from main commit `e1074a87584f3ddf365699f8c31ec80b2d01071a` and verified remotely.
+- Owner approved deploying only the existing Worker `idea-hub-github`, with the current D1 database/binding/data, encrypted secrets, `keep_vars=true`, Workers Free and Firebase Spark preserved.
+- Exact SHA-256 source match against GitHub main commit `e1074a87584f3ddf365699f8c31ec80b2d01071a`: `backend/worker.mjs` = `3F12E5236E3951D5D8C14486E3321738F0807F0B2C8E0E4E9E044310440BBF0F`; `backend/wrangler.toml` = `A5CA2FE5BA84E38998B2A2B2FA85CCA9E50270D530F680E55D9081C9476AC8DE`; `backend/schema.sql` = `37E2DE5B78CDA66E8E7171E835019E8533EFBE02341B5F1B0B43B264BF2C5A2B`; `backend/README.md` = `DA4633108795F62DB5D31ABCAFE612E9ABADA2720AE130C9230907C0A0DAE261`.
+- The live CORS defect remains: preflight response did not advertise `X-Idea-Hub-Agreement`; tracked Worker source does advertise it.
+- Deployment has NOT been run. Official Wrangler CLI is unavailable on the Ryzen machine; Git is not installed; no Cloudflare API token/account ID environment variables or Wrangler OAuth config were found by presence-only checks. No tool was installed or connector/configuration altered.
+- No Cloudflare resources, D1 data, secrets, Firebase, DNS, billing or hosting settings have been changed. Do not create a database, run schema migrations, add/rotate secrets, enable paid plans, or deploy to the similarly named `quotecraft-community` Worker.
+- Next action: obtain separate owner approval to install/use the official Wrangler CLI locally for this single deployment (without a global install or system/security changes). Then run the deployment from this repository's `backend/wrangler.toml` and verify CORS, `/api/health` and the public feed. Do not call the community launched until real email verification, password reset, sign-in and an owner approval cycle are separately tested.
