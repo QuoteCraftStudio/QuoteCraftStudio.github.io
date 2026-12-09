@@ -205,3 +205,22 @@ See AGENTS.md. Preserve verified work, use small changes, and document checkpoin
 - No sign-in, verification email, password reset, profile write, post, reply, report, moderation action, account change or database mutation was attempted. No public test content was created. No Worker, D1, Firebase, secrets, DNS, billing or hosting configuration was changed.
 - Backend deployment instructions are in backend/README.md; backend/wrangler.toml identifies the separate idea-hub-github Worker and its dedicated D1 binding. Do not deploy or change secrets/database without separate explicit approval.
 - Next: obtain owner approval to deploy the already-tracked Worker source to the existing idea-hub-github Worker, preserving the existing D1 database, encrypted secrets, keep_vars setting and free-plan configuration. Then repeat the CORS preflight and read-only health/feed checks before considering real member-flow tests.
+
+
+## 2026-12-09 — QCS Learn HTML R17 and Idea Hub Worker deployment
+
+### QCS Learn HTML R17
+- Published the R17 HTML learning app to the existing WHC production site, preserving the supplied MDN-style three-column learning layout, lesson navigation, workshop and references.
+- Four site paths changed: resources/build-your-first-webpage.html, apps.html, resources/index.html, and privacy.html. The other 126 files in the 130-file release manifest were unchanged; no files were deleted.
+- Live SFTP readback: 130/130 manifest hashes passed. Public HTTPS: 6/6 checks passed. Page/listing/privacy checks: 9/9 passed. Chrome browser tests covered seven lesson routes, workshop preview, HTML download, sandbox isolation, search, theme toggle and mobile navigation.
+- Privacy disclosures cover local-only draft/theme storage, shared-browser visibility, sandbox restrictions, advertising and downloaded HTML risks. No personal data is collected by the learning app.
+
+### Idea Hub Worker deployment
+- Owner authorized a one-time local Wrangler installation and deployment. Wrangler 4.172.1 was installed in the isolated QCS tools prefix under LOCALAPPDATA; the Idea Hub package.json was unchanged. Windows keyring support was installed in the same isolated prefix, and Wrangler OAuth credentials are stored encrypted in the Windows keyring-backed default.enc file. OAuth scopes were limited to account:read, user:read and workers_scripts:write. Correct Cloudflare account ID verified: 2398529848b00c6cf053cae402077a72.
+- Deployment source was verified against GitHub main commit e1074a87584f3ddf365699f8c31ec80b2d01071a. Local Git blob hashes for backend/worker.mjs, backend/moderation.mjs, backend/wrangler.toml and package.json matched the corresponding GitHub main files exactly.
+- Local regression suite: 52 passed, 0 failed. Wrangler dry-run compiled 28.84 KiB (8.07 KiB gzip) and showed only the existing DB, AI and SITE_ORIGIN bindings.
+- Before deployment, active Worker version was bdc44715-4d54-485f-8518-de5a362c7190. Deployed the existing idea-hub-github Worker with --keep-vars and --strict. Worker version c2e0369d-839a-4dfb-8fbd-180d6d67836e; deployment 98638113-b3da-44c8-99d2-b7427314217a; 100% traffic.
+- Existing D1 database binding DB (a9303e61-9ebf-4ccb-a73c-900db6bf962c), Workers AI binding, SITE_ORIGIN and secret names ADMIN_UIDS, FIREBASE_API_KEY and RATE_LIMIT_SALT remain present. Scheduled trigger 0 3 * * * remains configured. No D1 migrations, secret replacement, billing changes, account permission changes or new infrastructure.
+- Post-deployment live checks passed: /api/health HTTP 200, status ok, termsVersion 2026-10-17; public discussions HTTP 200 with the same three existing entries; approved-site OPTIONS preflight HTTP 204 includes Content-Type, Authorization and X-Idea-Hub-Agreement; foreign-origin preflight returns HTTP 403 with no Access-Control-Allow-Origin.
+- No member posts or comments were created or changed during testing. Actual signed-in member posting/commenting remains a separate acceptance test requiring explicit approval for clearly labelled temporary content and cleanup.
+- A local-only CORS preflight regression test was added to tests/backend.test.mjs for the 52-test run; it was not pushed to GitHub. The deployed Worker source itself matches GitHub main. The local project folder has no .git metadata and Git was not installed.
