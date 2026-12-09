@@ -1,6 +1,6 @@
 # Deploy Idea Hub instant posts & comments (2026-10-17)
 
-Status: **NOT YET DEPLOYED TO PRODUCTION.** Draft PR #5 is awaiting a coordinated backend-first release.
+**Status: DEPLOYED TO PRODUCTION — 2026-12-09.** PR #5 and the one-time consent PR #6 are merged; the current Worker is deployed and live CORS checks pass.
 
 ## Existing resources (do not recreate or replace)
 - Cloudflare account: `2398529848b00c6cf053cae402077a72`
@@ -25,4 +25,12 @@ The current Cloudflare **Quick Edit** page exposes only one existing `worker.js`
 8. Run approved live end-to-end tests: cleared new discussion visible immediately; cleared comment visible immediately; flagged abusive test content remains private, can be removed by moderator; old-consent version posts remain pending; cleanup clearly labelled test content.
 9. If any backend check fails, roll back to the recorded prior Cloudflare version and do **not** merge PR #5.
 
-No Cloudflare production updates have been made from this checklist.
+At the time this checklist was created, no Cloudflare production updates had been made. The completed production deployment is recorded below.
+
+
+## Production deployment completed — 2026-12-09
+- Status: deployed to the existing production Worker idea-hub-github. Worker version c2e0369d-839a-4dfb-8fbd-180d6d67836e; deployment 98638113-b3da-44c8-99d2-b7427314217a; 100% traffic.
+- The deployed Worker contains the tested instant-post/comment behavior: AI-cleared content is approved immediately, flagged content remains private for moderator review, and AI outages fail closed. Local regression suite: 52 passed, 0 failed.
+- Live health returns status ok and termsVersion 2026-10-17. Public discussions remain available. The consent-proof CORS preflight now permits X-Idea-Hub-Agreement for the configured GitHub Pages origin; foreign origins are rejected.
+- Existing D1/AI bindings, SITE_ORIGIN, secret names and cron trigger are preserved. No D1 migrations, secret replacement or billing changes.
+- No real member posts/comments were created during deployment verification. Actual signed-in end-to-end testing still requires explicit approval for clearly labelled temporary content and cleanup.
