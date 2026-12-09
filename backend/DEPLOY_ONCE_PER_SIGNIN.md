@@ -1,6 +1,6 @@
 # One checkbox per sign-in — rollout
 
-**Status: Not yet deployed.** The public Idea Hub currently requires agreement on each post or comment.
+**Status: Backend deployed to production on 2026-12-09; live CORS verification passed. Real signed-in member acceptance testing remains pending.** The public Idea Hub currently requires agreement on each post or comment.
 
 User request (2026-10-17): people check the agreement once when registering or signing in, not for each post, comment, edit or profile save.
 
@@ -23,3 +23,10 @@ User request (2026-10-17): people check the agreement once when registering or s
 7. If regression, roll back frontend commit on GitHub Pages and backend Worker as needed.
 
 Never publish just the frontend before the backend. Do not change Firebase, D1, secrets, billing or unrelated apps.
+
+
+## Production deployment completed — 2026-12-09
+- Status: deployed to the existing production Worker idea-hub-github. Worker version c2e0369d-839a-4dfb-8fbd-180d6d67836e; deployment 98638113-b3da-44c8-99d2-b7427314217a; 100% traffic.
+- The deployed Worker includes the signed one-time consent proof header in CORS. Live OPTIONS preflight from https://quotecraftstudio.github.io returns 204 and allows X-Idea-Hub-Agreement; an untrusted origin returns 403 without an Access-Control-Allow-Origin header.
+- Health returns status ok and termsVersion 2026-10-17. Existing D1, AI, SITE_ORIGIN, secret names and scheduled trigger are retained. No migrations, secret changes or billing changes.
+- Local automated tests: 52 passed. No real member content was created; actual sign-in/post/comment acceptance testing remains pending explicit approval for temporary test content and cleanup.
