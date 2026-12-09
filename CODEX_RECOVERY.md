@@ -99,3 +99,26 @@
 - Not tested: real member sign-in, email verification, password reset, profile changes, posting, replies, reporting, moderation queue actions or sign-out. No test accounts, public posts, emails, or database writes were made.
 - Do not deploy the Worker, modify D1, alter Firebase, rotate/change secrets, enable billing, or change hosting without explicit owner approval. Backend instructions are in backend/README.md; config is backend/wrangler.toml.
 - Exact next action: obtain explicit approval to redeploy only the existing idea-hub-github Worker from the tracked backend source while preserving the existing D1 binding, encrypted secrets and keep_vars=true. After approval, verify CORS now advertises X-Idea-Hub-Agreement, then repeat safe health/feed checks. Only then arrange safe real-member-flow tests.
+
+
+## 2026-12-09 recovery checkpoint — QCS R17 / Idea Hub
+
+### QCS website release
+- Active WHC release pointer: C:\Quotecraft Production\WHC Website\_release\CURRENT-RELEASE.json → QCS-Learn-HTML-R17.
+- Release report: C:\Quotecraft Production\WHC Website\_release\QCS-Learn-HTML-R17\DEPLOYMENT-REPORT-R17.json.
+- R17 verification: 130/130 manifest hashes, 6/6 HTTPS checks, 9/9 content checks; four files updated, 126 unchanged, zero deleted.
+
+### Idea Hub deployment state
+- Repository: QuoteCraftStudio/QuoteCraftStudio.github.io; default branch main; source commit at deployment: e1074a87584f3ddf365699f8c31ec80b2d01071a.
+- Local source folder: C:\Quotecraft Production\Idea Hub GitHub Pages\QuoteCraftStudio.github.io-main.
+- Local test suite: node --test tests/*.test.mjs — 52 passed, 0 failed. The extra CORS preflight regression test is local-only and has not been pushed.
+- Local Wrangler tool: $env:LOCALAPPDATA\QCS\tools\wrangler; Wrangler 4.172.1. Set NPM_CONFIG_PREFIX to that same tool folder before running Wrangler. The encrypted Wrangler OAuth credential is stored in the Windows keyring-backed default.enc file under the Wrangler config directory; never read, copy or disclose credential contents.
+- Verified Cloudflare account ID: 2398529848b00c6cf053cae402077a72. OAuth scopes used: account:read, user:read, workers_scripts:write.
+- Active Worker: idea-hub-github at https://idea-hub-github.quotecraft300.workers.dev.
+- Current active version: c2e0369d-839a-4dfb-8fbd-180d6d67836e; deployment ID 98638113-b3da-44c8-99d2-b7427314217a; traffic 100%; deployed 2026-12-09.
+- Previous rollback version: bdc44715-4d54-485f-8518-de5a362c7190.
+- Deploy command used from backend folder: node <isolated-wrangler-path> deploy --config wrangler.toml --name idea-hub-github --keep-vars --strict --message "Fix signed-consent CORS preflight; align with tested GitHub main".
+- Preserved DB binding a9303e61-9ebf-4ccb-a73c-900db6bf962c, AI binding, SITE_ORIGIN, secret names ADMIN_UIDS/FIREBASE_API_KEY/RATE_LIMIT_SALT, compatibility date and cron 0 3 * * *. No migrations, secret changes or billing changes.
+- Live post-deployment checks: health 200 / ok / terms 2026-10-17; public feed 200 with three existing discussions; configured-origin preflight 204 and permits x-idea-hub-agreement; foreign-origin preflight 403 with no CORS grant.
+- No real member posts/comments were created. Before testing actual posting, obtain explicit owner approval for a clearly labelled temporary post/comment and its cleanup.
+- The local project folder is not a Git checkout and the Git executable is absent; no Git installation was performed. Deployment source files were independently verified byte-for-byte against GitHub main using Git blob hashes.
