@@ -92,3 +92,15 @@ The local mobile PWA now scores **100 Accessibility** in both device modes, conf
 Obtain owner approval to create the proposed feature branch and upload the reviewed local change set to the existing repository. Verify the new commit and CI. Do not merge to main or deploy to production without separate approval.
 
 **Overall:** the main forum meets the target. The local mobile PWA now passes Accessibility 100 and retains its deliberate noindex setting. The remaining landing-page Best Practices exception is tied to AdSense's third-party test cookie and local-preview conditions; AdSense has been preserved. Production must be re-audited after an authorized upload/deployment before claiming the fixes are live.
+
+## Release update — 2026-12-09 (after owner authorization)
+
+The earlier “proposed branch / awaiting approval” release gate above is superseded by this update.
+
+- Owner authorized creation of the proposed feature branch and upload of the reviewed change set.
+- Branch: `feature/idea-hub-policy-generator-reduced-motion-20261209`, created from `main` at `4bcfb623ed1e9476e1c1ec8398a4f7043da05d26`.
+- All 12 reviewed files were uploaded to the existing repository `QuoteCraftStudio/QuoteCraftStudio.github.io`. Every file was fetched back from the branch and matched the local source content exactly.
+- GitHub compare reports 12 commits ahead, 0 behind, and exactly 12 changed files. The contents API created sequential commits; final file-upload commit: `fef953550681a151a6ba48d985e0c42f9e7476d3`.
+- GitHub Actions `Idea Hub checks` run **#292** completed successfully for the branch push.
+- No pull request was opened, no merge to `main` occurred, and no production Pages or Worker deployment was performed. The main branch and live website remain untouched.
+- Next step: await separate owner instruction before opening a pull request, merging, or deploying. Local and branch changes are available for review.
