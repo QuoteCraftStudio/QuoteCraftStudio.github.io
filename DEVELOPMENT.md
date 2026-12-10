@@ -13,7 +13,7 @@ node tools/preview.mjs
 
 The preview binds only to localhost. To test with an in-memory database and synthetic accounts, set `IDEA_HUB_MOCK=1` before starting it. Test addresses beginning with `admin` and `bob` select the corresponding synthetic identities; other addresses select `alice`. These fixtures are used only by the local server, never the deployed Worker. Never use real passwords in mock tests.
 
-`node tools/policies.mjs` regenerates the four static policy pages and sitemap. Review policy wording against actual operating practices before changing providers or retention. The policies are a starting operational document, not a legal-compliance certification.
+`node tools/policies.mjs --check` compares all four generated policy pages and the sitemap with the current published content without writing. Run `node tools/policies.mjs` only after the check passes and a policy update is intended. Review policy wording against actual operating practices before changing providers or retention. The policies are a starting operational document, not a legal-compliance certification.
 
 The browser CSP supports only same-origin resources and the designated API. Because GitHub Pages cannot set arbitrary response headers, CSP is provided via a meta element; anti-framing response headers are not supplied by this host. No rich HTML posts, file attachments, private messaging, or third-party scripts are enabled. Profiles/display names are public and non-unique.
 

@@ -28,6 +28,7 @@
 :root[data-effective-theme="dark"] .item-bottom{border-color:#425977;color:#bcd1e4}
 :root[data-effective-theme="dark"] .actions button,:root[data-effective-theme="dark"] .actions button.secondary{background:#273b59;border-color:#4c6781;color:#ecf8ff}
 :root[data-effective-theme="dark"] .loading,:root[data-effective-theme="dark"] .empty{background:#1a304a;border-color:#4b6984;color:#c9d9e8}
+:root[data-effective-theme="dark"] .pagination{color:#c2d1e3}
 :root[data-effective-theme="dark"] .pagination .btn{background:#283c5a;color:#e9f4ff}
 :root[data-effective-theme="dark"] .bottom-note,:root[data-effective-theme="dark"] .bottom-note p{color:#c7d8e9}
 :root[data-effective-theme="dark"] .bottom-nav{background:#15243a;border-color:#3c5570}
