@@ -36,3 +36,15 @@ test('agreement appears at sign-in, not on every post, comment or profile save',
  assert.match(read('backend/worker.mjs'),/X-Idea-Hub-Agreement/);
  assert.match(read('backend/worker.mjs'),/crypto\.subtle\.verify\('HMAC'/);
 });
+test('policy generator matches the published policies without rewriting them',()=>{
+ const result=execFileSync(process.execPath,['tools/policies.mjs','--check'],{encoding:'utf8'});
+ assert.match(result,/four policy pages and the sitemap match the current published content/);
+ const generator=read('tools/policies.mjs');
+ assert.doesNotMatch(generator,/October 14, 2026|New content and edits require moderator approval|Posts and edits are reviewed before appearing publicly/);
+});
+
+test('Idea Hub landing page declares its existing QCS favicon',()=>{
+ const html=read('index.html');
+ assert.match(html,/<link rel="icon" href="\/idea-hub\/qcs-logo\.webp" type="image\/webp">/);
+ assert.ok(existsSync('idea-hub/qcs-logo.webp'));
+});
