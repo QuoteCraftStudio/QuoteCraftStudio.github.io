@@ -137,3 +137,11 @@
 - Proposed local files: root `index.html`; mobile `index.html`, `mobile.css`, `idea-hub-mobile-theme.css`; `tools/policies.mjs`; `tests/static.test.mjs`; `tests/mobile.test.mjs`; `DEVELOPMENT.md`; `CHANGELOG.md`; `CODEX_PROGRESS.md`; `CODEX_RECOVERY.md`; `QUALITY-AUDIT-2026-12-09.md`. Backend deployment docs remain unchanged relative to main.
 - Proposed branch, not created: `feature/idea-hub-policy-generator-reduced-motion-20261209`.
 - Single next action: obtain owner's approval to create that feature branch and upload the 12-file reviewed change set to the existing repository. Main merge and production deployment require separate approval.
+
+## 2026-12-09 — Current remote checkpoint after authorized upload
+- Dedicated branch created from `main` commit `4bcfb623ed1e9476e1c1ec8398a4f7043da05d26`: `feature/idea-hub-policy-generator-reduced-motion-20261209`.
+- Uploaded all 12 reviewed files to `QuoteCraftStudio/QuoteCraftStudio.github.io`. Fetched all 12 from the branch and verified exact content matches to the local project.
+- Branch comparison against `main`: 12 commits ahead, 0 behind; 12 changed files. Final file-upload commit: `fef953550681a151a6ba48d985e0c42f9e7476d3`.
+- GitHub Actions `Idea Hub checks` run #292 completed successfully.
+- No PR, merge, main-branch update, GitHub Pages deployment, or Worker deployment was performed. Main remained unchanged.
+- Do not merge or deploy without separate owner approval.
