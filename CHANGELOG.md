@@ -8,3 +8,5 @@
 - Added the existing QCS logo as the Idea Hub landing-page favicon to eliminate the missing favicon request.
 - Added regression tests for mobile contrast/accessibility names and the landing-page favicon; full suite now passes 57/57.
 - Completed live and local four-category Lighthouse 13.8 audits; detailed scores, expected AdSense/noindex exceptions, preview-only limitations, and manual keyboard/reduced-motion checks are recorded in `QUALITY-AUDIT-2026-12-09.md`. Local changes are not yet published.
+
+- **2026-12-09:** Uploaded the reviewed 12-file Idea Hub accessibility and quality update to `feature/idea-hub-policy-generator-reduced-motion-20261209`. All 12 remote files verified against local source; GitHub Actions run #292 passed. Main and production remain untouched.
