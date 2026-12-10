@@ -271,3 +271,12 @@ See AGENTS.md. Preserve verified work, use small changes, and document checkpoin
 - Current remote baseline remains `main` at `4bcfb623ed1e9476e1c1ec8398a4f7043da05d26`; CI run #279 and Pages run #81 passed on that commit. The local source was reconciled with the nine-commit remote advance recorded above.
 - Proposed local change set now includes `index.html`, `idea-hub/mobile/index.html`, `idea-hub/mobile/mobile.css`, `idea-hub/mobile/idea-hub-mobile-theme.css`, `tools/policies.mjs`, `tests/static.test.mjs`, `tests/mobile.test.mjs`, `DEVELOPMENT.md`, `CHANGELOG.md`, `CODEX_PROGRESS.md`, `CODEX_RECOVERY.md`, and `QUALITY-AUDIT-2026-12-09.md`. The two backend deployment notes are synchronized to main and unchanged relative to main.
 - Next: present the existing repository, proposed feature branch `feature/idea-hub-policy-generator-reduced-motion-20261209`, and exact file list for owner approval. Do not create the branch, upload, merge, or deploy until separately authorized.
+
+## 2026-12-09 — Authorized feature-branch upload completed
+- The owner's “Continue” response followed an explicit request to create the named feature branch and upload the reviewed 12-file change set; it was treated as authorization for those actions only.
+- Created `feature/idea-hub-policy-generator-reduced-motion-20261209` from `main` at `4bcfb623ed1e9476e1c1ec8398a4f7043da05d26`.
+- Uploaded the reviewed 12-file set to the existing repository `QuoteCraftStudio/QuoteCraftStudio.github.io`. All 12 branch files were fetched back and compared against the local project contents; all 12 matched.
+- GitHub comparison: branch is **12 commits ahead, 0 behind** `main`; comparison reports exactly 12 changed files. The Contents API created sequential file commits; the final file-upload commit was `fef953550681a151a6ba48d985e0c42f9e7476d3`.
+- GitHub Actions workflow **Idea Hub checks**, run **#292**, completed with conclusion **success** for the branch push.
+- No pull request was opened, no commit was merged into `main`, and no production Pages/Worker deployment was performed. The main branch remains at the recorded baseline commit.
+- Next release decision is separate: wait for owner instruction before opening a PR, merging, or deploying.
