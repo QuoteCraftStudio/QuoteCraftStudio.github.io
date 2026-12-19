@@ -109,9 +109,7 @@ body :is(input,textarea)::placeholder{color:var(--muted);opacity:1}
   body>footer,body>footer nav{gap:15px}
 }
 @media print{body>.top,body>footer{display:none}body.guide{background:white;color:black}}
-@media(prefers-color-scheme:dark){
-  html:root:not([data-effective-theme]){color-scheme:dark;--paper:#181817;--ink:#f6f4ef;--title:#fff;--copy:#e5e2da;--muted:#c4c2bc;--line:#484844;--edge:#89867f;--focus:#9acaff}
-}
+html:root body.phone{background:var(--paper);color:var(--ink);font:inherit}
 /* Compact and expanded phone app. Keep its sticky navigation and offline shell. */
 :root body.phone :is(.app-shell,.header,.welcome,.content,.bottom-nav,dialog,.filters,.discussion,.reply,.empty,.idea-theme-control,.bottom-note){
   background:var(--paper);color:var(--ink);box-shadow:none;border-color:var(--line);border-radius:0

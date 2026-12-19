@@ -5,7 +5,7 @@
   const KEY = 'quotecraft-ideahub-theme';
   const VALUES = new Set(['system', 'light', 'dark']);
   const dark = window.matchMedia('(prefers-color-scheme: dark)');
-  let selected = 'system';
+  let selected = 'light';
   try {
     const stored = window.localStorage.getItem(KEY);
     if (VALUES.has(stored)) selected = stored;

@@ -21,3 +21,11 @@ test('layout keeps theme support, phone breakpoints and keyboard focus',()=>{
   assert.match(read('index.html'),/owner-homepage-showcase.jpg/);
   assert.doesNotMatch(read('index.html'),/class="card"|class="emoji"/);
 });
+test('QCS light default respects saved preferences and preloads the visible photo',()=>{
+  const theme=read('idea-hub/idea-hub-theme.js');
+  assert.ok(theme.includes("let selected = 'light'") && theme.includes("if (VALUES.has(stored)) selected = stored"));
+  assert.ok(read('idea-hub/qcs.css').includes('html:root body.phone{background:var(--paper)'));
+  const home=read('index.html');
+  const photo=home.match(/as="image" href="([^"]+)"/)[1];
+  assert.ok(home.includes('<img src="'+photo+'"'));
+});
