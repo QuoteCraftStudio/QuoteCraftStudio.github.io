@@ -145,3 +145,10 @@
 - GitHub Actions `Idea Hub checks` run #292 completed successfully.
 - No PR, merge, main-branch update, GitHub Pages deployment, or Worker deployment was performed. Main remained unchanged.
 - Do not merge or deploy without separate owner approval.
+
+## R36 · Idea Hub · 2026-12-18
+- Objective is to improve useful public content for AdSense. Main baseline at https://github.com/QuoteCraftStudio/QuoteCraftStudio.github.io is 3f26ae6878128c54d9cfbfc199a0ace9be99d11f.
+- Changes cover index.html, idea-hub/index.html, idea-hub/app.js, idea-hub/guides.css and four HTML guides (test-an-idea, drawer-divider, check-a-pdf, report-a-problem), sitemap.xml, tools/policies.mjs, tests/guide-navigation.test.mjs, CHANGELOG.md and both CODEX records. No change to authentication, backend, moderation, ad configuration or user content.
+- Baseline PageSpeed reports f3q21houid8mg5om17vhuz (landing) and 3oeaatyq5lr887v7wbkmhv (forum). All desktop and mobile categories scored 100 except forum mobile performance at 99. No field data. Live ads.txt was reachable despite the earlier Google status.
+- Run node --test tests/static.test.mjs tests/guide-navigation.test.mjs (12 passed, simulated feed), node tools/policies.mjs --check (passed). Checked internal assets and fragments on ten pages. Local Chromium executable unavailable. Responsive rendering, production scores and AdSense approval remain unverified for this candidate.
+- Recovery: use git switch -c restore-r35 3f26ae6878128c54d9cfbfc199a0ace9be99d11f for the unchanged baseline. To resume on the candidate run the tests above. Next action after approval is GitHub branch validation before release.

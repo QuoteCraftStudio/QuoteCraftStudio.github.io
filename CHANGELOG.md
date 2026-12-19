@@ -10,3 +10,8 @@
 - Completed live and local four-category Lighthouse 13.8 audits; detailed scores, expected AdSense/noindex exceptions, preview-only limitations, and manual keyboard/reduced-motion checks are recorded in `QUALITY-AUDIT-2026-12-09.md`. Local changes are not yet published.
 
 - **2026-12-09:** Uploaded the reviewed 12-file Idea Hub accessibility and quality update to `feature/idea-hub-policy-generator-reduced-motion-20261209`. All 12 remote files verified against local source; GitHub Actions run #292 passed. Main and production remain untouched.
+
+## R36 — 2026-12-18
+- Added four public QCS field guides with examples and printable checklists.
+- Linked each topic to a filtered discussion feed and corrected the outdated landing page copy and guidelines link.
+- Preloaded forum dependencies and prioritised the emblem. Updated sitemap generation and added navigation coverage.

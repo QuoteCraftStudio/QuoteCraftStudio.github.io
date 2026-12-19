@@ -45,8 +45,13 @@ function renderPage(slug, page) {
 }
 
 const sitemapEntries = [
-  {path: '/', lastmod: '2026-10-15'},
-  {path: '/idea-hub/', lastmod: '2026-10-29'},
+  {path: '/', lastmod: '2026-12-18'},
+  {path: '/idea-hub/', lastmod: '2026-12-18'},
+  {path: '/idea-hub/test-an-idea.html', lastmod: '2026-12-18'},
+  {path: '/idea-hub/drawer-divider.html', lastmod: '2026-12-18'},
+  {path: '/idea-hub/check-a-pdf.html', lastmod: '2026-12-18'},
+  {path: '/idea-hub/report-a-problem.html', lastmod: '2026-12-18'},
+
   ...Object.entries(pages).map(([slug, page]) => ({path: `/idea-hub/${slug}.html`, lastmod: page.lastmod}))
 ];
 function renderSitemap() {
