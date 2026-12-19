@@ -42,7 +42,7 @@ function renderPage(slug, page) {
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${page.title} | Idea Hub</title><meta name="description" content="${page.title} for the QuoteCraft Studio Idea Hub community."><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="${csp}"><link rel="canonical" href="https://quotecraftstudio.github.io/idea-hub/${slug}.html"><link rel="stylesheet" href="./app.css">
 <link rel="stylesheet" href="./idea-hub-v2.css"><link rel="preload" href="./inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="./qcs.css"><link rel="icon" href="./qcs-logo.webp"><script src="./idea-hub-theme.js" defer></script></head><body><header class="top"><a class="brand" href="https://quotecraftstudio.ca/" aria-label="QCS home"><img src="./qcs-logo.webp" alt="QCS" width="36" height="36"></a><nav aria-label="Main"><a href="../">Idea Hub</a><a href="../#guides">Guides</a><a href="./">Discussions</a></nav></header><main class="policy">${page.content}</main>${footer}`;
+<link rel="stylesheet" href="./qcs.css?v=37.1"><link rel="icon" href="./qcs-logo.webp"><script src="./idea-hub-theme.js?v=37.1" defer></script></head><body><header class="top"><a class="brand" href="https://quotecraftstudio.ca/" aria-label="QCS home"><img src="./qcs-logo.webp" alt="QCS" width="36" height="36"></a><nav aria-label="Main"><a href="../">Idea Hub</a><a href="../#guides">Guides</a><a href="./">Discussions</a></nav></header><main class="policy">${page.content}</main>${footer}`;
 }
 
 const sitemapEntries = [

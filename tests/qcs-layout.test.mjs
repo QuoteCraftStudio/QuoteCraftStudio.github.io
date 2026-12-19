@@ -6,7 +6,7 @@ const pages=['index.html',...['index','privacy','terms','safety','guidelines','t
 test('public pages share the QCS typeface, emblem and text links',()=>{
   for(const path of pages){
     const html=read(path);
-    for(const piece of ['qcs.css','inter-latin.woff2','qcs-logo.webp','>Donate</a>','>Support</a>']) assert.ok(html.includes(piece),path+' '+piece);
+    for(const piece of ['qcs.css?v=37.1','inter-latin.woff2','qcs-logo.webp','>Donate</a>','>Support</a>']) assert.ok(html.includes(piece),path+' '+piece);
     assert.equal(html.match(/<h1\b/g)?.length,1,path);
   }
   const font=readFileSync('idea-hub/inter-latin.woff2');
