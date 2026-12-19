@@ -1,0 +1,142 @@
+/* Shared QCS presentation. Inter Latin, SIL OFL 1.1, see Inter-LICENSE.txt. */
+@font-face{font-family:Inter;src:url(./inter-latin.woff2) format("woff2");font-style:normal;font-weight:100 900;font-display:swap}
+:root,:root[data-effective-theme="light"]{
+  color-scheme:light;--paper:#f4f2ee;--ink:#111;--title:#0b0b0b;--copy:#2c2c2c;
+  --muted:#555d67;--line:#ccc9c2;--field:#fff;--edge:#85817b;--hover:#e8e5de;
+  --focus:#165497;--danger:#992039;--notice:#eeeae0
+}
+:root[data-effective-theme="dark"]{
+  color-scheme:dark;--paper:#181817;--ink:#f6f4ef;--title:#fff;--copy:#e5e2da;
+  --muted:#c4c2bc;--line:#484844;--field:#222220;--edge:#89867f;--hover:#363532;
+  --focus:#9acaff;--danger:#ffa6b3;--notice:#302e29
+}
+html:root,html:root[data-effective-theme]{
+  --surface:var(--paper);--sidebar:var(--paper);--text:var(--ink);--link:var(--ink);
+  --accent:var(--ink);--rule:var(--line);--soft:transparent;--stroke:var(--line);
+  --primary:var(--ink);--primary-ink:var(--paper);
+  font:400 16px/1.55 Inter,-apple-system,BlinkMacSystemFont,sans-serif;
+  background:var(--paper);color:var(--ink)
+}
+*{box-sizing:border-box}
+body,body.guide{margin:0;padding:0;max-width:none;color:var(--ink);background:var(--paper);font:inherit}
+body :is(a,button,input,select,textarea){font-family:inherit}
+body a,body a:visited{color:var(--ink);text-decoration:underline;text-underline-offset:.21em;text-decoration-thickness:1px}
+body a:hover,body button:hover{text-decoration-thickness:2px}
+body :focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+.skip:not(:focus){position:absolute;left:-9999px}
+.skip:focus{position:absolute;top:8px;left:8px;z-index:20;background:var(--paper);padding:10px}
+body>.top,body>main,body>footer{width:min(92%,1480px);max-width:none;padding:0;margin-inline:auto}
+body>.top{display:flex;flex-flow:row wrap;align-items:center;justify-content:flex-start;gap:12px 30px;min-height:86px;padding-block:18px;border:0}
+body>.top nav,body>footer nav,body>footer{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:12px 25px}
+body>.top nav{flex:1 1 auto;border:0;padding:0;min-width:0}
+.top .brand,.top .brand img,.guide .top img{width:36px;height:36px;display:block;flex:none}
+body>.top nav :is(a,button),body>.top nav #auth-nav,.top .nav-link{
+  font-size:13px;font-weight:500;padding:6px 0;line-height:1.5;color:var(--ink);
+  min-height:0;border:0;background:none;box-shadow:none;text-decoration:underline;text-underline-offset:3px
+}
+.guide .top nav a:first-child{display:flex;align-items:center;gap:12px;margin:0;font-weight:650;text-decoration:none}
+.top .push,.top .idea-theme-control{margin-left:auto}
+.top .push+.idea-theme-control{margin-left:0}
+body .idea-theme-control{display:inline-flex;align-items:center;gap:7px;color:var(--muted);font-size:12px}
+body .idea-theme-control select{width:auto;padding:6px 2px;min-height:34px;font-size:13px;border:0;border-radius:0;background:transparent;color:var(--ink);margin:0}
+body .idea-theme-control option{background:var(--paper);color:var(--ink)}
+.intro,.showcase,.forum .workspace{display:grid;gap:3%;align-items:start}
+.intro{grid-template-columns:59% 38%;align-items:end;margin:8px 0 32px}
+.intro h1,body .policy h1,.guide h1,.phone .welcome h1{margin:0;font-size:clamp(42px,4.7vw,74px);font-weight:600;letter-spacing:-.052em;line-height:1.04;color:var(--title);overflow-wrap:anywhere}
+.landing .intro h1{font-size:clamp(48px,4.7vw,74px)}
+.intro p{font-size:14.5px;line-height:1.55;max-width:440px;color:var(--copy);margin:0 0 18px}
+.intro a,.intro .hero-actions a{font-size:14px;font-weight:500}
+.showcase,.forum .workspace{grid-template-columns:29% minmax(0,1fr);border:0;padding:0}
+.showcase nav{display:grid;gap:14px}
+.showcase a,.forum #categories button{font-size:16px;font-weight:600;letter-spacing:-.02em}
+.showcase img{display:block;width:100%;height:auto;aspect-ratio:20/9;object-fit:cover}
+.landing .guides,.landing .about{margin:65px 0 0 32%;max-width:790px}
+.landing h2,.guide h2,body .policy h2,.forum .section-heading h2{font-size:clamp(24px,2.45vw,34px);font-weight:650;line-height:1.18;letter-spacing:-.037em;margin:0 0 14px}
+.landing :is(.guides,.about) p{font-size:15px;color:var(--muted);max-width:65ch;margin:0}
+.guides article{margin-top:23px;padding-top:20px;border-top:1px solid var(--line)}
+.guides article h3{font-size:19px;font-weight:600;letter-spacing:-.025em;margin:5px 0}
+.guides article .eyebrow,.guide .kicker{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:550}
+.landing .about p+p{margin-top:14px}
+body>footer{font-size:13px;color:var(--muted);padding:25px 0 35px;margin-top:56px;border:0;border-top:1px solid var(--line);justify-content:space-between}
+body>footer p{margin:0}
+body :is(.policy,article,.discussion,.reply,.feed,.dialog-top){overflow-wrap:anywhere;min-width:0}
+body main.policy,.guide main{width:min(92%,740px);margin:40px auto;padding:0;color:var(--copy);line-height:1.7}
+body .policy h1,.guide h1{font-size:clamp(36px,4vw,56px);margin-bottom:24px}
+body .policy h2,.guide h2{margin-top:36px}
+body .policy :is(p,li){color:var(--copy)}
+.guide aside{margin-inline:0;padding:4px 0 4px 22px;border-color:var(--edge)}
+.guide label input{accent-color:var(--ink)}
+.guide footer{justify-content:flex-start}
+.forum .workspace aside{padding:0;background:none;border:0}
+.forum aside h2,.forum .aside-note{margin-left:0;padding-inline:0}
+.forum #categories button,.forum #categories button[aria-pressed=true],.forum .hero-actions button.primary,
+.forum .filters button,.forum footer button,.forum .pagination button,.forum .meta button{
+  padding:6px 0;min-height:36px;text-align:left;background:none;border:0;color:var(--ink);
+  text-decoration:underline;text-underline-offset:3px;box-shadow:none;border-radius:0
+}
+.forum #categories button[aria-pressed=true]{text-decoration-thickness:2px;font-weight:750}
+.forum #categories{gap:2px 18px}
+.forum .hero-actions{margin:0;gap:8px 22px}
+.forum .hero-actions button.primary{font-size:14px;font-weight:600}
+.forum .filters{gap:15px;padding:0 0 18px;border-bottom:1px solid var(--line)}
+.forum :is(.tag,.pill){background:none;border:0;padding:0;color:var(--muted)}
+.forum .discussion{padding-inline:0}
+.forum .title-link{letter-spacing:-.02em;text-decoration:underline;text-underline-offset:3px;font-size:18px}
+.forum dialog{border:1px solid var(--line);border-radius:6px}
+body :is(.form,.filters,.sheet-form) :is(input:not([type=checkbox]):not([type=radio]),textarea,select){
+  color:var(--ink);background:var(--field);border:1px solid var(--edge);border-radius:4px;
+  box-shadow:none;padding:10px 12px;min-height:44px;max-width:100%;font:400 16px/1.45 Inter,sans-serif
+}
+body :is(input,textarea)::placeholder{color:var(--muted);opacity:1}
+@media(max-width:900px){
+  .intro,.showcase,.forum .workspace{grid-template-columns:minmax(0,1fr);gap:22px}
+  .intro p{max-width:60ch;margin-bottom:8px}
+  .showcase nav{display:flex;flex-wrap:wrap;gap:12px 22px}
+  .landing .guides,.landing .about{margin:36px auto 0}
+  .forum .workspace aside{border-bottom:1px solid var(--line);padding-bottom:15px}
+  body>.top,body>.top nav{gap:6px 16px}
+}
+@media(max-width:600px){
+  body>.top{align-items:flex-start;gap:8px 14px;flex-wrap:nowrap}
+  body>.top nav{flex:1 1 0;gap:5px 15px}
+  .top .push,.top .idea-theme-control{margin-left:0}
+  .top .idea-theme-control span{display:none}
+  .intro h1{font-size:clamp(32px,9.3vw,46px)}
+  .landing .intro h1{font-size:54px}
+  .showcase a,.forum #categories button{font-size:14px}
+  .showcase img{aspect-ratio:16/9}
+  .forum .filters label{min-width:0}
+  body>footer,body>footer nav{gap:15px}
+}
+@media print{body>.top,body>footer{display:none}body.guide{background:white;color:black}}
+@media(prefers-color-scheme:dark){
+  html:root:not([data-effective-theme]){color-scheme:dark;--paper:#181817;--ink:#f6f4ef;--title:#fff;--copy:#e5e2da;--muted:#c4c2bc;--line:#484844;--edge:#89867f;--focus:#9acaff}
+}
+/* Compact and expanded phone app. Keep its sticky navigation and offline shell. */
+:root body.phone :is(.app-shell,.header,.welcome,.content,.bottom-nav,dialog,.filters,.discussion,.reply,.empty,.idea-theme-control,.bottom-note){
+  background:var(--paper);color:var(--ink);box-shadow:none;border-color:var(--line);border-radius:0
+}
+:root body.phone .header{height:auto;min-height:68px;gap:8px;flex-wrap:wrap}
+:root body.phone .brand{gap:8px;text-decoration:none}
+:root body.phone .header-actions{align-items:center}
+:root body.phone .welcome{padding-block:18px 26px}
+:root body.phone .welcome h1{font-size:clamp(28px,7vw,42px)}
+:root body.phone .welcome em{color:inherit}
+:root body.phone :is(.small-pill,.live-dot){display:none}
+:root body.phone :is(.discussion,.filters){border:0;border-bottom:1px solid var(--line);padding:12px 0 18px;margin:0 0 12px}
+:root body.phone :is(.post-body,.welcome>p,.reply p,.content p,.bottom-note p,.sheet-form label,.sheet-help){color:var(--copy)}
+:root body.phone :is(.muted,.date,.count,.cat,.pagination,.filter-label,.eyebrow,.donate-note){color:var(--muted);background:none;border:none;border-radius:0}
+:root body.phone :is(a,.title-btn,.text-button,.actions button,.btn,.search-btn,.back,.donate-tiny){
+  background:transparent;color:var(--ink);border:0;border-radius:0;text-decoration:underline;text-underline-offset:3px;box-shadow:none
+}
+:root body.phone :is(.btn,.search-btn,.actions button,.donate-tiny){padding:6px 0;font-size:14px;font-weight:550}
+:root body.phone :is(.actions,.welcome-actions,.donation-footer,footer){display:flex;gap:8px 18px;flex-wrap:wrap}
+:root body.phone .actions .warn{color:var(--danger)}
+:root body.phone :is(.nav-btn,.icon-btn,.nav-icon,.idea-theme-control select){background:transparent;color:var(--ink);border:0;box-shadow:none}
+:root body.phone .nav-btn.selected{text-decoration:underline;text-underline-offset:3px}
+:root body.phone :is(.filters,.sheet-form) :is(input:not([type=checkbox]),textarea,select){border:1px solid var(--edge);color:var(--ink);background:var(--field);border-radius:4px;min-width:0}
+:root body.phone .filter-label{min-width:0}
+:root body.phone :is(.sheet-head h2,.content h2,.content h3){color:var(--title)}
+:root body.phone .sheet-form button{background:var(--ink);color:var(--paper);border-radius:4px}
+@media(max-width:365px){:root body.phone .filters{grid-template-columns:minmax(0,1fr)}.phone .brand-text strong{font-size:14px}}
+@media print{html:root,body.guide,body.guide *{color:#111;background:white}}

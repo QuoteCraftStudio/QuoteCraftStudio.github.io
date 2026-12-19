@@ -15,3 +15,8 @@
 - Added four public QCS field guides with examples and printable checklists.
 - Linked each topic to a filtered discussion feed and corrected the outdated landing page copy and guidelines link.
 - Preloaded forum dependencies and prioritised the emblem. Updated sitemap generation and added navigation coverage.
+
+## R37 — 2026-12-19
+- Matched the QCS homepage typography, off-white page, text navigation and two-column introduction across Idea Hub.
+- Added a Latin subset of Inter Variable from rsms/inter (docs/font-files/InterVariable.woff2) with its SIL OFL licence. Used the QCS-hosted homepage photograph and existing local emblem.
+- Updated guide, policy, discussion and mobile presentation, policy templates, sitemap dates, mobile theme colour, shell cache version and layout regression tests.

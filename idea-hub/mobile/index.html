@@ -3,24 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#112a2a">
+<meta name="theme-color" content="#f4f2ee">
 <meta name="description" content="Idea Hub Mobile — browse discussions, share ideas and reply to your community.">
 <meta name="robots" content="noindex,follow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; connect-src 'self' https://idea-hub-github.quotecraft300.workers.dev https://cloudflareinsights.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
-<title>Idea Hub Mobile · QuoteCraft Studio</title>
+<title>Idea Hub Mobile · QCS</title>
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="stylesheet" href="./mobile.css">
 <link rel="stylesheet" href="./idea-hub-mobile-theme.css">
 <script src="../idea-hub-theme.js" defer></script>
 <script type="module" src="./mobile.js"></script>
-</head>
-<body>
+<link rel="preload" href="../inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../qcs.css"></head>
+<body class="phone">
 <a class="skip" href="#main">Skip to discussions</a>
 <div id="app" class="app-shell">
 <header class="header">
-  <a class="brand" href="../"><span class="brand-mark" aria-hidden="true">QC</span><span class="brand-text"><strong>Idea Hub</strong><small>by QuoteCraft Studio</small></span></a>
+  <a class="brand" href="../"><img src="../qcs-logo.webp" width="34" height="34" alt="QCS"><span class="brand-text"><strong>Idea Hub</strong></span></a>
   <div class="header-actions">
     <button id="layout-toggle" class="icon-btn" type="button" title="Expand or compact view" aria-label="Expand view">⤢</button>
     <button id="fullscreen-toggle" class="icon-btn" type="button" title="Enter full screen" aria-label="Enter full screen">⛶</button>
@@ -43,10 +44,10 @@
     <label class="filter-label">Category
       <select id="category" name="category">
         <option value="">All categories</option>
-        <option value="ideas">💡 Ideas &amp; Inventions</option>
-        <option value="projects">🛠 Projects &amp; DIY</option>
-        <option value="technology">⌘ Technology &amp; Apps</option>
-        <option value="questions">? Questions &amp; Help</option>
+        <option value="ideas">Ideas &amp; Inventions</option>
+        <option value="projects">Projects &amp; DIY</option>
+        <option value="technology">Technology &amp; Apps</option>
+        <option value="questions">Questions &amp; Help</option>
       </select>
     </label>
     <label class="filter-label">Find a discussion
@@ -57,7 +58,7 @@
   <div id="feed" aria-live="polite"><div class="loading"><span class="spinner"></span> Loading discussions…</div></div>
   <div class="pagination" id="pagination" hidden><button type="button" id="prev" class="btn ghost">← Previous</button><span id="page-number"></span><button type="button" id="next" class="btn ghost">Next →</button></div>
 </section>
-<section class="bottom-note"><p>Kind ideas. Helpful answers. Thoughtfully moderated.</p><a href="../guidelines.html">Community guidelines ↗</a><span> · </span><a href="../privacy.html">Privacy</a><span> · </span><a href="./readme.html">README</a><span> · </span><a href="../terms.html">Terms</a><div class="donation-footer"><a class="donate-tiny" href="https://www.paypal.com/ncp/payment/W82M2TVHZ4KUY" rel="noopener noreferrer" target="_blank" aria-label="Donate — optional support for QuoteCraft Studio through PayPal">♡ Donate</a><span class="donate-note">Optional support · via PayPal</span></div></section>
+<section class="bottom-note"><p>Kind ideas. Helpful answers. Thoughtfully moderated.</p><a href="../guidelines.html">Community guidelines ↗</a><span> · </span><a href="../privacy.html">Privacy</a><span> · </span><a href="./readme.html">README</a><span> · </span><a href="../terms.html">Terms</a><div class="donation-footer"><a class="donate-tiny" href="https://www.paypal.com/ncp/payment/W82M2TVHZ4KUY" rel="noopener noreferrer" target="_blank" aria-label="Donate — optional support for QuoteCraft Studio through PayPal">Donate</a><span class="donate-note"><a href="https://quotecraftstudio.ca/contact.html">Support</a></span></div></section>
 </main>
 <nav class="bottom-nav" aria-label="Main navigation">
   <button type="button" class="nav-btn selected" id="nav-home" aria-current="page"><span class="nav-icon">▦</span><span>Forum</span></button>
