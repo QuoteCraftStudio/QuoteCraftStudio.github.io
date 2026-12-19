@@ -152,3 +152,9 @@
 - Baseline PageSpeed reports f3q21houid8mg5om17vhuz (landing) and 3oeaatyq5lr887v7wbkmhv (forum). All desktop and mobile categories scored 100 except forum mobile performance at 99. No field data. Live ads.txt was reachable despite the earlier Google status.
 - Run node --test tests/static.test.mjs tests/guide-navigation.test.mjs (12 passed, simulated feed), node tools/policies.mjs --check (passed). Checked internal assets and fragments on ten pages. Local Chromium executable unavailable. Responsive rendering, production scores and AdSense approval remain unverified for this candidate.
 - Recovery: use git switch -c restore-r35 3f26ae6878128c54d9cfbfc199a0ace9be99d11f for the unchanged baseline. To resume on the candidate run the tests above. Next action after approval is GitHub branch validation before release.
+
+## R36 release verified · 2026-12-18
+- Published main commit 32ecafe830130cb5dcc4f3f6255cb4a508ce2a07 in QuoteCraftStudio/QuoteCraftStudio.github.io. All 14 files matched. Branch checks 50439439962 and Pages deployment 50439470841 passed.
+- Live Chrome at 390 and 1280 px showed no horizontal overflow on the landing page, four guides and four filtered topics. Each guide displayed three checklist items. Each feed matched its category. Sitemap update confirmed.
+- Lighthouse lab results were 100 in all four categories on mobile and desktop for both pages. No field data. Reports https://pagespeed.web.dev/analysis/https-quotecraftstudio-github-io/ocrj3arrux7fnnfgxeo1y9 and https://pagespeed.web.dev/analysis/https-quotecraftstudio-github-io-idea-hub/t9tu39j62j04mktnpv69ig
+- Next action is owner review of the live content before requesting AdSense reassessment. No AdSense request submitted.
